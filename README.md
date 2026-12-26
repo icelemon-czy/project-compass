@@ -1,24 +1,36 @@
-# Compass
+# Project Compass
 
-Compass 是给 AI coding Agent 用的**项目模板**：复制进仓库，让 Cursor、Codex、OpenCode、Claude Code 按这个项目自己的 README 和 `doc/` 持续改业务代码。本分支是轻量化模板。
+Project Compass 是一套轻量的 `AGENTS.md` + `skills/` kit，用来让 AI-assisted work 对人可核验：结论绑定 hard evidence，设计用真实 case 展示，重复错误左移成可执行检查。
 
-## Document map
+## Layout
 
-| 文档 | 是什么 |
-|:-----|:-----|
-| [doc/install_instruction.md](doc/install_instruction.md) | 安装说明 |
-| [doc/documentation_design.md](doc/documentation_design.md) | 目标项目的 README 与 `doc/` 如何组织和维护 |
-| [doc/agents_design.md](doc/agents_design.md) | `compass/AGENTS.md` 的 design |
-| [doc/context_design.md](doc/context_design.md) | `compass/context/` 的 design |
-| [doc/hooks_design.md](doc/hooks_design.md) | `compass/hooks/` 的 design |
-| [doc/platforms_design.md](doc/platforms_design.md) | `compass/platforms/` 的 design |
-| [doc/skills_design.md](doc/skills_design.md) | `compass/skills/` 的 design |
-| [doc/subagents_design.md](doc/subagents_design.md) | `compass/subagents/` 的 design |
-| [doc/templates_design.md](doc/templates_design.md) | `compass/templates/` 的 design |
+```text
+.
+├── .gitignore
+├── LICENSE
+├── README.md
+├── AGENTS.md
+└── skills/
+    ├── ai-output-review/SKILL.md
+    ├── brainstorm/SKILL.md
+    ├── verify-evidence/SKILL.md
+    ├── shift-left/SKILL.md
+    └── skill-creator/SKILL.md
+```
 
-## 安装
+## Skills
 
-阅读 [doc/install_instruction.md](doc/install_instruction.md)。
+| Skill | 做什么 |
+|:------|:-------|
+| `ai-output-review` | 交付前给出 Summary + Hard Evidence + Boundaries、图形/具体例子、以及 1–3 个 Review Focus |
+| `brainstorm` | 用一个真实 case 把 2–5 个候选方案并排展开，收敛 design direction |
+| `verify-evidence` | 沿 Claim → Real check → Assertion → Production path → `PASS`/`BLOCKED` 核验证据 |
+| `shift-left` | 把重复纠正变成最小可执行检查，并定期删掉已被代码强制的 prose 规则 |
+| `skill-creator` | 创建、更新或精简 `skills/<name>/SKILL.md`，并验证 trigger boundary |
+
+## Usage
+
+把本仓库的 `AGENTS.md` 和 `skills/` 放进目标项目，或让 agent 直接读取它们。工作约定以 `AGENTS.md` 为准，具体流程按上表触发对应 Skill。
 
 ## License
 
